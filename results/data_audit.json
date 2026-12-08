@@ -1,0 +1,12 @@
+{
+  "observations": 42132,
+  "commodities": 5,
+  "states": 5,
+  "series": 17,
+  "first_date": "2016-01-01",
+  "last_date": "2025-10-30",
+  "calendar_coverage_low_pct": 55.186837702175126,
+  "calendar_coverage_high_pct": 86.82818156502367,
+  "folds": 7,
+  "historical_prices_sha256": "74d43d72a6bc66b6cb603459f55ffd5adfca942fd886bba4914016f0ec64ed5c"
+}

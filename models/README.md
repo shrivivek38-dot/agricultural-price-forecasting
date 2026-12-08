@@ -1,0 +1,7 @@
+# Model files and evaluation
+
+Each task includes CatBoost, XGBoost and LightGBM models from the seventh supplied fold. The regression files came from the uploads with a `(1)` suffix and the classification files from the unsuffixed uploads. Estimator types and binary class order `[0, 1]` were verified during conversion. The original pickled estimators were exported to native CBM, UBJSON and LightGBM text, then gzip compressed for storage. The app loads the native files.
+
+`manifest.json` records source and release SHA-256 checksums, ordered feature names, conversion-library versions and numeric prediction parity for **51 historical feature rows per model**. The sample uses the last three original feature rows of each available commodity–state pair. Native outputs matched the corresponding original model outputs on all 51 rows. This checks file conversion and serves a different purpose from validation of forecast accuracy.
+
+The original `results/regression_results.csv` and `results/classification_results.csv` preserve the 21 model–fold rows per task. The analysis checks that each model has one row in each of seven folds, then computes the unweighted mean, sample standard deviation, minimum and maximum. PR AUC follows the label in the supplied CSV. Fold dates, fold sizes, class prevalence, thresholds used to score precision/recall, training labels and the exact PR AUC method were unavailable. Fold metrics describe the original evaluation artifacts. The app’s prediction and score displays are an inference demonstration.
